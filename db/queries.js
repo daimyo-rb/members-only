@@ -1,0 +1,31 @@
+const pool = require('./pool');
+
+// users, messages, membership_types
+async function getMessages() {
+  const { rows } = await pool.query('SELECT * FROM messages');
+  return rows;
+};
+
+async function createNewUser(firstName, lastName, username, passwordHash) {
+  await pool.query(`INSERT INTO users
+    (first_name, last_name, username, password_hash, membership_code)
+    VALUES ($1, $2, $3, $4, 1)`,
+    [firstName, lastName, username, passwordHash]);
+}
+
+async function getUserByUsername(username) {
+  const {rows} = await pool.query(`
+    SELECT * from users where username = $1;`,
+    [username]
+  );
+  if (rows.length > 1) {
+    throw new Error(`${rows.length} users found (expected 1)`);
+  }
+  return rows[0];
+}
+
+module.exports = {
+  getMessages,
+  createNewUser,
+  getUserByUsername
+}

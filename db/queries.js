@@ -7,7 +7,7 @@ async function getMessages() {
 
 async function getMessagesWithAuthorNames() {
   const { rows } = await pool.query(`
-    SELECT title, created_at, message, username FROM messages m
+    SELECT m.id as id, title, created_at, message, username FROM messages m
     LEFT JOIN users u ON m.author_id = u.id`
   );
   return rows;
@@ -17,6 +17,12 @@ async function createNewMessage(title, message, author_id) {
   await pool.query(`
     INSERT INTO messages (title, created_at, message, author_id)
     VALUES ($1, now(), $2, $3)`, [title, message, author_id]
+  );
+}
+
+async function deleteMessageById(id) {
+  await pool.query(`
+    DELETE FROM messages WHERE id = $1`, [id]
   );
 }
 
@@ -55,6 +61,7 @@ module.exports = {
   getMessages,
   getMessagesWithAuthorNames,
   createNewMessage,
+  deleteMessageById,
   createNewUser,
   getUserByUsername,
   getUserById,

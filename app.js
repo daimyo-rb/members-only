@@ -11,6 +11,7 @@ const loginRouter = require('./routes/loginRouter');
 const logoutRouter = require('./routes/logoutRouter');
 const membershipRouter = require('./routes/membershipRouter');
 const newPostRouter = require('./routes/newPostRouter');
+const deletePostRouter = require('./routes/deletePostRouter');
 
 const app = express();
 app.set('views', path.join(__dirname, 'views'));
@@ -57,6 +58,7 @@ app.use('/login', loginRouter);
 app.use('/logout', logoutRouter);
 app.use('/membership', membershipRouter);
 app.use('/new-post', newPostRouter);
+app.use('/delete-post', deletePostRouter);
 app.use('/', indexRouter);
 
 const PORT = 3000;

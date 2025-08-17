@@ -22,6 +22,9 @@
       <p><%= msg.message %></p>
       <p>created: <%= msg.pretty_timestamp %></p>
       <p>posted by: <%= msg.username %></p>
+      <% if (locals.currentUser && currentUser.is_admin) {%>
+        <a href="/delete-post/<%= msg.id %>"><button>Delete</button></a>
+      <%}%>
     </div>
   <%})%>
 </body>

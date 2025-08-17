@@ -9,6 +9,7 @@ const indexRouter = require('./routes/indexRouter');
 const signUpRouter = require('./routes/signUpRouter');
 const loginRouter = require('./routes/loginRouter');
 const logoutRouter = require('./routes/logoutRouter');
+const membershipRouter = require('./routes/membershipRouter');
 
 const app = express();
 app.set('views', path.join(__dirname, 'views'));
@@ -54,6 +55,7 @@ passport.deserializeUser(async (id, done) => {
 app.use('/sign-up', signUpRouter);
 app.use('/login', loginRouter);
 app.use('/logout', logoutRouter);
+app.use('/membership', membershipRouter);
 app.use('/', indexRouter);
 
 const PORT = 3000;

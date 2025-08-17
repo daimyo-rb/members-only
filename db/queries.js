@@ -36,10 +36,18 @@ async function getUserById(id) {
   return rows[0];
 }
 
+async function setUserAsMemberById(id) {
+  const { rows } = await pool.query(`SELECT id FROM membership_types WHERE name = 'member';`);
+  const memberType = rows[0].id;
+  await pool.query(`UPDATE users SET membership_code = $1 WHERE id = $2`, [memberType, id]
+  );
+}
+
 module.exports = {
   getMessages,
   getMessagesWithAuthorNames,
   createNewUser,
   getUserByUsername,
-  getUserById
+  getUserById,
+  setUserAsMemberById
 }

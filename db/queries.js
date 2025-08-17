@@ -12,6 +12,13 @@ async function getMessagesWithAuthorNames() {
   return rows;
 }
 
+async function createNewMessage(title, message, author_id) {
+  await pool.query(`INSERT INTO messages
+    (title, created_at, message, author_id)
+    VALUES ($1, now(), $2, $3)`,
+    [title, message, author_id]);
+}
+
 async function createNewUser(firstName, lastName, username, passwordHash) {
   await pool.query(`INSERT INTO users
     (first_name, last_name, username, password_hash, membership_code)
@@ -46,6 +53,7 @@ async function setUserAsMemberById(id) {
 module.exports = {
   getMessages,
   getMessagesWithAuthorNames,
+  createNewMessage,
   createNewUser,
   getUserByUsername,
   getUserById,

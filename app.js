@@ -10,6 +10,7 @@ const signUpRouter = require('./routes/signUpRouter');
 const loginRouter = require('./routes/loginRouter');
 const logoutRouter = require('./routes/logoutRouter');
 const membershipRouter = require('./routes/membershipRouter');
+const newPostRouter = require('./routes/newPostRouter');
 
 const app = express();
 app.set('views', path.join(__dirname, 'views'));
@@ -56,6 +57,7 @@ app.use('/sign-up', signUpRouter);
 app.use('/login', loginRouter);
 app.use('/logout', logoutRouter);
 app.use('/membership', membershipRouter);
+app.use('/new-post', newPostRouter);
 app.use('/', indexRouter);
 
 const PORT = 3000;

@@ -38,9 +38,10 @@ const postSignUp = [
     if (!errors.isEmpty()) {
       return res.render('sign-up', {errors: errors.array()});
     }
-    const { first_name, last_name, username, password } = req.body;
+    const { first_name, last_name, username, password, admin_checkbox } = req.body;
+    const isAdmin = admin_checkbox == 'yes' ? true : false;
     const password_hash = await bcrypt.hash(password, 10); 
-    await db.createNewUser(first_name, last_name, username, password_hash);
+    await db.createNewUser(first_name, last_name, username, password_hash, isAdmin);
     res.redirect('/');
   }
 ]

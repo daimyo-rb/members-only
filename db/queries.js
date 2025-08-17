@@ -20,10 +20,10 @@ async function createNewMessage(title, message, author_id) {
   );
 }
 
-async function createNewUser(firstName, lastName, username, passwordHash) {
+async function createNewUser(firstName, lastName, username, passwordHash, isAdmin) {
   await pool.query(`
-    INSERT INTO users (first_name, last_name, username, password_hash, membership_code)
-    VALUES ($1, $2, $3, $4, 1)`, [firstName, lastName, username, passwordHash]
+    INSERT INTO users (first_name, last_name, username, password_hash, membership_code, is_admin)
+    VALUES ($1, $2, $3, $4, 1, $5)`, [firstName, lastName, username, passwordHash, isAdmin]
   );
 }
 

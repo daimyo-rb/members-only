@@ -1,9 +1,10 @@
+const { isAuth } = require('../middleware/authMiddleware');
 const { Router } = require('express');
 const membershipController = require('../controllers/membershipController');
 
 const membershipRouter = Router();
 
-membershipRouter.get('/', membershipController.getMembership);
-membershipRouter.post('/', membershipController.postMembership);
+membershipRouter.get('/', isAuth, membershipController.getMembership);
+membershipRouter.post('/', isAuth, membershipController.postMembership);
 
 module.exports = membershipRouter;

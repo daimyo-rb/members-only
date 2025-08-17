@@ -2,11 +2,7 @@ const db = require('../db/queries');
 require('dotenv').config();
 
 function getMembership(req, res) {
-  if (req.isAuthenticated()) {
-    res.render('membership');
-  } else {
-    res.redirect('/login')
-  }
+  res.render('membership');
 }
 
 async function postMembership(req, res) {

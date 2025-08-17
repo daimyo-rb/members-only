@@ -3,6 +3,7 @@ const session = require("express-session");
 const path = require("node:path");
 const passport = require("passport");
 const db = require('./db/queries');
+require('dotenv').config();
 const bcrypt = require("bcryptjs");
 const LocalStrategy = require('passport-local').Strategy;
 const indexRouter = require('./routes/indexRouter');
@@ -18,7 +19,7 @@ app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: true }));
 
-app.use(session({ secret: "cats", resave: false, saveUninitialized: false }));
+app.use(session({ secret: process.env.SESSION_SECRET, resave: false, saveUninitialized: false }));
 app.use(passport.session());
 app.use((req, res, next) => {
   res.locals.currentUser = req.user;

@@ -26,13 +26,6 @@ async function deleteMessageById(id) {
   );
 }
 
-async function createNewUser(firstName, lastName, username, passwordHash, isAdmin) {
-  await pool.query(`
-    INSERT INTO users (first_name, last_name, username, password_hash, membership_code, is_admin)
-    VALUES ($1, $2, $3, $4, 1, $5)`, [firstName, lastName, username, passwordHash, isAdmin]
-  );
-}
-
 async function getUserByUsername(username) {
   const {rows} = await pool.query(`
     SELECT * from users where username = $1;`,
@@ -50,6 +43,13 @@ async function getUserById(id) {
   return rows[0];
 }
 
+async function createNewUser(firstName, lastName, username, passwordHash, isAdmin) {
+  await pool.query(`
+    INSERT INTO users (first_name, last_name, username, password_hash, membership_code, is_admin)
+    VALUES ($1, $2, $3, $4, 1, $5)`, [firstName, lastName, username, passwordHash, isAdmin]
+  );
+}
+
 async function setUserAsMemberById(id) {
   const { rows } = await pool.query(`SELECT id FROM membership_types WHERE name = 'member';`);
   const memberType = rows[0].id;
@@ -62,8 +62,8 @@ module.exports = {
   getMessagesWithAuthorNames,
   createNewMessage,
   deleteMessageById,
-  createNewUser,
   getUserByUsername,
   getUserById,
+  createNewUser,
   setUserAsMemberById
 }

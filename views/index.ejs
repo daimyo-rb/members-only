@@ -9,7 +9,9 @@
   <% if (locals.currentUser) {%>
     <h1>WELCOME BACK <%= currentUser.username %></h1>
     <a href="/new-post"><button>Create New Post</button></a>
-    <a href="/membership"><button>Become a Member</button></a>
+    <% if (currentUser.membership_code != 2) { %>
+      <a href="/membership"><button>Become a Member</button></a>
+    <%}%>
     <a href="/logout"><button>LOG OUT</button></a>
   <% } else { %>
     <h1>please log in</h1>
@@ -20,8 +22,8 @@
     <div style="background-color: rgb(240, 240, 240);">
       <h4><%= msg.title %></h4>
       <p><%= msg.message %></p>
-      <p>created: <%= msg.pretty_timestamp %></p>
-      <% if (locals.currentUser && currentUser.membership_code == 2) {%>
+      <% if (locals.currentUser && (currentUser.membership_code == 2 || currentUser.is_admin)) {%>
+        <p>created: <%= msg.pretty_timestamp %></p>
         <p>posted by: <%= msg.username %></p>
       <%}%>
       <% if (locals.currentUser && currentUser.is_admin) {%>

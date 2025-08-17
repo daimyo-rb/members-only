@@ -23,9 +23,16 @@ async function getUserByUsername(username) {
   }
   return rows[0];
 }
+async function getUserById(id) {
+  const {rows} = await pool.query(`
+    SELECT * from users where id = $1;`, [id]
+  );
+  return rows[0];
+}
 
 module.exports = {
   getMessages,
   createNewUser,
-  getUserByUsername
+  getUserByUsername,
+  getUserById
 }
